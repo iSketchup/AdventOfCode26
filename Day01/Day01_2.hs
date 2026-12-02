@@ -1,4 +1,4 @@
-module Day01_2 where
+module Day01.Day01_2 where
 
 processPerLine:: [Int] -> [Int] -> [Int]
 processPerLine [] found = found
