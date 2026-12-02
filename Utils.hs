@@ -4,3 +4,8 @@ inputReaderToIntList :: String -> IO [Int]
 inputReaderToIntList name = do
     content <- readFile name
     return (map read (lines content))
+    
+inputReaderToStringList :: String -> IO [String]
+inputReaderToStringList name = do
+    content <- readFile name
+    return (lines content)
