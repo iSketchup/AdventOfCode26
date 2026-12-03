@@ -7,5 +7,6 @@ import qualified Day03.Day03_1
 
 main :: IO ()
 main = do
-    input <- Utils.inputReaderToStringList "Day02/input.txt"
+    input <- Utils.inputReaderToStringList "Day03/input.txt"
+    print input
     print (Day03.Day03_1.process input)

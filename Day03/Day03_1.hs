@@ -1,16 +1,29 @@
 module Day03.Day03_1 where
-
+import Data.List (elemIndices)
 
 process :: [String] -> Int
-process lines = 
+process lines = parseRects (linemaker lines)
+        
+linemaker :: [String]  ->[[Int]]
+linemaker lines =  map (elemIndices '#') lines 
+    
+parseRects :: [[Int]]  -> Int
+parseRects whole@(x:rem) = (helper whole x)  + (parseRects rem )
+parseRects [] = 0
 
-perLine :: [String] -> Int
-perLine (x:xs) = perPiece x 0 + perLine xs
-perLine [] = 
+helper :: [[Int]]  -> [Int]   -> Int
+helper whole line@(x:rem) = (calculate line whole )  + (helper whole rem )
+helper _ [] = 0
 
-perPiece :: String -> Int -> Int
-perPiece (x:xs) index
-    | x == '#' = getCombos (drop start line) 
-
-getCombos :: String -> [Int]
-getCombos line start = getCombos () 0
+calculate :: [Int]  -> [[Int]] -> Int 
+calculate [_] _ = 0
+calculate [] _  = 0
+calculate (x:y:rem) whole 
+    | searchrow == [-1] = calculate ([x]++rem) whole  
+    | elem x searchrow && elem y searchrow = 1 + calculate ([x]++rem) whole  
+    | otherwise = calculate ([x]++rem) whole  
+    where  
+        a = y - x
+        searchrow = if ( a   > ((length whole )-1 ))
+        then [-1]
+        else   whole !! a
