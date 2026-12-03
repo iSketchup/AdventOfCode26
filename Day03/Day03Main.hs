@@ -1,0 +1,11 @@
+module Day03.Day03Main where
+
+import qualified Utils
+import qualified Day03.Day03_1
+-- import qualified Day03.Day03_2
+
+
+main :: IO ()
+main = do
+    input <- Utils.inputReaderToStringList "Day02/input.txt"
+    print (Day03.Day03_1.process input)
