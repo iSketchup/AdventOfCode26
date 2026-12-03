@@ -15,5 +15,5 @@ looper (instruction:rem) waypoints base =
 
 countDistance :: Char ->  Int -> String ->  Bool ->  (Int, String)
 countDistance search base (cur:rem) firstrun 
-    | cur == search && not firstrun = ((base), ([cur]++rem)) -- das könnte gppnen
+    | cur == search && not firstrun = ((base), ([cur]++rem))
 countDistance search base (cur:rem) firstrun = countDistance search (base+1) (rem++[cur]) False
