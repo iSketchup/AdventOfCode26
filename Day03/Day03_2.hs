@@ -1,45 +1,27 @@
 module Day03.Day03_2 where
 import Data.List (elemIndices)
+import Foreign (allocaArray0)
+
+positions :: [String] -> [(Int, Int)]
+positions lines = [ (x, y) | (line, y) <- zip lines [0..], x <- elemIndices '#' line ]
 
 process :: [String] -> Int
-process lines = perLine (linemaker lines)
+process lines = (sum (map (checker idxs) idxs)) `div` 4  
+    where
+        idxs = positions lines
         
-linemaker :: [String]  ->[[Int]]
-linemaker lines =  map (elemIndices '#') lines 
-    
-perLine :: [[Int]]  -> Int
-perLine whole@(x:rem) = (helper whole)  + (perLine rem )
-perLine [] = 0
+checker :: [(Int,Int)] -> (Int,Int) -> Int
+checker idxs main = sum ( map (isTsARect idxs) rects)    
+    where
+        rects = [ getRect main other | other <- idxs, other /= main ]
 
-helper :: [[Int]]   -> Int
-helper ([]:_) = 0
-helper whole@((x:[]):wholerem)= calculate x ([] ++ wholerem) 0
-helper whole@((x:linerem):wholerem)= (calculate x ([linerem] ++ wholerem) 0)  + (helper ([linerem] ++ wholerem))
-
-calculate :: Int  -> [[Int]] -> Int  -> Int  
-calculate _ [] _ = 0
-calculate _ [[]] _= 0
-calculate s ([]:rem) r = calculate s rem (r+1)
-calculate searcher whole@((x:[]):rem) row= trueCalc x (rem) row + calculate searcher rem (row+1)
-calculate searcher whole@((x:xs):rem) row= trueCalc x ([xs] ++ rem) row + calculate searcher ([xs] ++ rem) row
-
-trueCalc :: Int -> [[Int]] -> Int ->  Int 
-trueCalc _ [] _ = 0
-trueCalc s ([]:rem) r = trueCalc s rem (r+1)
-
-trueCalc search whole@((x:xs):rem) row 
-    | any (\x -> snd x > (length whole)-1 || snd x < 0) [vectorL, vectorR, vectorD] || 
-      any (\x -> fst x > (length (whole!!0))-1 || fst x < 0) [vectorL, vectorR, vectorD] 
-      = trueCalc search ([xs]++rem) (row)
-      
-    | elem (fst vectorL) (whole !! (snd vectorL)) &&
-      elem (fst vectorR) (whole !! (snd vectorR)) && 
-      elem (fst vectorD) (whole !! (snd vectorD)) = 1 + trueCalc search ([xs]++rem) (row)
-    | otherwise = 0
-    where 
-        vectorL = (x, row)
-        vectorR = ((search + x), (search - x))
-        vectorD = vectorAdd vectorL vectorR
+getRect :: (Int,Int) -> (Int,Int) -> [(Int,Int)]
+getRect (ax,ay) (bx,by) = [(ax,ay), (bx,by), (bx-dy, by+dx), (ax-dy, ay+dx)]
+    where
+        dx = bx - ax
+        dy = by - ay
         
-vectorAdd :: (Int,Int) -> (Int,Int)  -> (Int,Int)
-vectorAdd a b = (((fst a)+(fst b)),((snd a)+(snd b)))
+isTsARect :: [(Int,Int)] -> [(Int,Int)] -> Int
+isTsARect idxs rect = if all (`elem` idxs) rect
+                      then 1
+                      else 0
