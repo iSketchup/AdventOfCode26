@@ -2,11 +2,10 @@ module Day01.Day01_1 where
 
 processPerLine:: [Int] -> [Int] -> [Int]
 processPerLine [] found = found
-processPerLine (x:xs) found = 
-    if elem x found
-    then processPerLine xs found
-    else 
-        processPerLine xs (found ++ [x])
+processPerLine (x:xs) found 
+    | elem x found = processPerLine xs found
+    | otherwise = processPerLine xs (found ++ [x])
+
         
 
 processPart1 :: [Int] -> Int
