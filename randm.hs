@@ -39,6 +39,10 @@ contains s [] = False
 contains s (x:xs) 
     | s == x = True
     | otherwise = contains s xs
+    
+dividents :: Int -> Int -> [Int]
+dividents a b = [x | x <- [1..(min a b)], a `mod` x == 0, b `mod` x == 0]
+
 
 
 main :: IO ()
@@ -52,3 +56,5 @@ main = do
     print(mSum [10, 20, 30] )
     print(contains 5 [1, 2, 0, 8])
     print(foldl (+) 0 [10, 20, 30])
+    
+    print(dividents 12 18)
