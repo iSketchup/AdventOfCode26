@@ -9,3 +9,5 @@ inputReaderToStringList :: String -> IO [String]
 inputReaderToStringList name = do
     content <- readFile name
     return (lines content)
+
+    
