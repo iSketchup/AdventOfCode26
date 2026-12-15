@@ -5,22 +5,30 @@ import Data.Text (replace)
 import GHC.Internal.Numeric (showOct)
 import Debug.Trace (trace)
 import qualified Data.Set as Set
+import Distribution.Simple.Utils (xargs)
 
-process :: String -> Int
-process inp = sum ( Set.fromList (map (runCombo 0) (genCombos 0 4(split inp ' '))))
---sum[0..9999]
---sum( Set.fromList (map (runCombo 0) (genCombos 0 4(split inp ' '))))
+process :: String ->  Int
+process inp = sum $ Set.toList (loop ops $ Set.fromList [0])
+
+    where 
+        ops = (split inp ' ')
+        
+loop :: [String] ->  Set.Set Int -> Set.Set Int
+loop ops found 
+    | all (`Set.member` found) candidates = found
+    | otherwise =  loop ops (Set.union found (Set.fromList candidates))
+    where   
+        candidates =  concat $ map (runCombo ops) $ Set.toList found
 
 
+runCombo ::  [String] -> Int ->  [Int]
+runCombo [] num  = [num] 
+runCombo (x:xs) cur  =  [purge (match x cur) cur] ++ (runCombo xs cur)
 
-runCombo ::  Int -> [String]-> Int
-runCombo num [] = num 
-runCombo cur (x:xs) = runCombo (purge (match x cur) cur) xs
-
-purge :: Int -> Int -> Int 
-purge aftermath before = if length (show aftermath) > 4 
-                            then before
-                            else aftermath
+purge :: Int -> Int ->  Int
+purge x y 
+    | length (show x) > 4 = y
+    | otherwise = x
 
 match :: String -> Int -> Int
 match ['[',a,']'] base
@@ -39,10 +47,6 @@ match ['[','b','k','s','p',']'] base
         
 match a base = trace ("unbekannt: " ++ show a ++ " (base = " ++ show base) base
 
-genCombos :: Int -> Int -> [String] -> [[String]]
-genCombos start stop inp =
-        [w | n <- [start .. stop], w <- replicateM n inp]
-     
 split :: String -> Char -> [String]
 split inp c = case break (== c) inp of
     (w, [])     -> [w]
