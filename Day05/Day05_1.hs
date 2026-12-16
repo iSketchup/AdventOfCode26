@@ -1,4 +1,5 @@
 module Day05.Day05_1 where
+import qualified Utils (split)
 import Data.List (elemIndices)
 import Control.Monad (replicateM)
 import Data.Text (replace)
@@ -7,7 +8,7 @@ import Debug.Trace (trace)
 import qualified Data.Set as Set
 
 process :: String -> Int
-process inp = sum( Set.fromList (map (runCombo 0) (genCombos 3 3 (split inp ' '))))
+process inp = sum( Set.fromList (map (runCombo 0) (genCombos 3 3 (Utils.split inp ' '))))
 
 
 
@@ -34,8 +35,3 @@ match a base = trace ("unbekannt: " ++ show a ++ " (base = " ++ show base) base
 genCombos :: Int -> Int -> [String] -> [[String]]
 genCombos start stop inp =
         [w | n <- [start .. stop], w <- replicateM n inp]
-     
-split :: String -> Char -> [String]
-split inp c = case break (== c) inp of
-    (w, [])     -> [w]
-    (w, _:rest) -> w : split rest c

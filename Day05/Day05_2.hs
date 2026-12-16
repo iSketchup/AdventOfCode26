@@ -6,12 +6,13 @@ import GHC.Internal.Numeric (showOct)
 import Debug.Trace (trace)
 import qualified Data.Set as Set
 import Distribution.Simple.Utils (xargs)
+import qualified Utils (split)
 
 process :: String ->  Int
 process inp = sum $ Set.toList (loop ops $ Set.fromList [0])
 
     where 
-        ops = (split inp ' ')
+        ops = (Utils.split inp ' ')
         
 loop :: [String] ->  Set.Set Int -> Set.Set Int
 loop ops found 
@@ -47,9 +48,5 @@ match ['[','b','k','s','p',']'] base
         
 match a base = trace ("unbekannt: " ++ show a ++ " (base = " ++ show base) base
 
-split :: String -> Char -> [String]
-split inp c = case break (== c) inp of
-    (w, [])     -> [w]
-    (w, _:rest) -> w : split rest c
     
 -- alles für 0 runnen dann alles auf die liste der ergebnisse runnen usw wenn nichts neues dann fertig

@@ -10,4 +10,9 @@ inputReaderToStringList name = do
     content <- readFile name
     return (lines content)
 
+     
+split :: String -> Char -> [String]
+split inp c = case break (== c) inp of
+    (w, [])     -> [w]
+    (w, _:rest) -> w : split rest c
     
